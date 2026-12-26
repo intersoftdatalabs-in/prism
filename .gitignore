@@ -1,0 +1,9 @@
+# Local agent overrides (never commit)
+AGENTS.local.md
+
+# hashseal verification report output
+hashseal-bundle/
+
+# Temp / OS clutter
+tmp/
+.DS_Store
