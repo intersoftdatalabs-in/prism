@@ -4,9 +4,14 @@
 
 PRISM is an operational governance model for AI-assisted engineering on production and long-lived codebases. Agents operate under human authority and objective exit gates so that incomplete work, unreviewed rule drift, and unverified claims are caught before they reach `main`.
 
-The model is stack-agnostic. It applies to any language or framework **once a repository vendors Universal Code and fills the [Instantiation Annex](PRISM-ANNEX.md)**. The full Workflow (Phases 0–7) is required; without those pieces, PRISM is intent rather than executable instructions. For new repositories, start with [PRISM-WIZARD.md](PRISM-WIZARD.md).
+The model is stack-agnostic and supports two adoption levels:
 
-**Layering.** This document explains *why* the rules exist. [PRISM-WORKFLOW.md](PRISM-WORKFLOW.md) defines *how* work executes (Phases 0–6 for a single item; Phase 7 across the queue). The [Instantiation Annex](PRISM-ANNEX.md) binds both to a specific repository. Build tools, frameworks, reviewers, forges, trackers, and doc paths are named only in the Annex and the project's agent contract. For how PRISM fits alongside OpenSpec, GitHub Spec Kit, and BMAD, see [PRISM-COMPARE.md](PRISM-COMPARE.md).
+- **PRISM Core (Phases 0–6, steps 1–22):** Full single-item governance—vendored Universal Code, isolated workspace, peer companions, blast-radius proof, independent review, human gate on rule files, no self-merge, and per-criterion close gate. Requires the **12-row Core Annex**.
+- **PRISM Fleet (Phases 0–7, steps 1–36):** Everything in Core, plus Phase 7 queue cycling, claim/release discipline, multi-worker triage, conflict consolidation, and structured cycle reporting. Requires all **27 rows (Core + Fleet & Specialized Annex)**.
+
+Without vendored Universal Code and the filled rows for its adoption level in [PRISM-ANNEX.md](PRISM-ANNEX.md), PRISM is intent rather than executable instructions. For new repositories, start with [PRISM-WIZARD.md](PRISM-WIZARD.md).
+
+**Layering.** This document explains *why* the rules exist. [PRISM-WORKFLOW.md](PRISM-WORKFLOW.md) defines *how* work executes (Phases 0–6 for PRISM Core; Phase 7 added for PRISM Fleet). The [Instantiation Annex](PRISM-ANNEX.md) binds both to a specific repository. Build tools, frameworks, reviewers, forges, trackers, and doc paths are named only in the Annex and the project's agent contract. For how PRISM fits alongside OpenSpec, GitHub Spec Kit, and BMAD, see [PRISM-COMPARE.md](PRISM-COMPARE.md).
 
 ---
 
