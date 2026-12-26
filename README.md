@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/prism-logo-dark.png" alt="Intersoft PRISM" width="520" />
+</p>
+
 # PRISM
 
 **Principle-driven · Reviewed · Integrity-gated · Stewardship**
