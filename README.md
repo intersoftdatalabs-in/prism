@@ -25,7 +25,7 @@ Most teams hit the same failure modes as soon as AI agents move past throwaway p
 | A change ships without behavioral tests, packaging, or docs | Every change class declares a companion set up front, anchored to an existing peer change in the repo. |
 | Parallel agents poison a shared cache, port, or test database | Verification runs inside the task workspace. Writing to shared state is a serialized integration step. |
 | Agents quietly rewrite `AGENTS.md`, skills, or lint suppressions | Rule files require human approval before commit. Suppressions require line-level justification in a reviewed ledger. |
-| Work stops at "PR opened" while queues stall or trackers drift | Phase 7 applies the same claim, intake, merge, integration-tip proof, and per-criterion close gates across the queue. |
+| Work stops at "PR opened" while queues stall or trackers drift | The workflow does not stop at publish—the same claim, intake, merge, integration-tip proof, and per-criterion close gates run across the queue. |
 
 These map to PRISM's four pillars (detailed in [PRISM-METHOD.md](PRISM-METHOD.md)): **Principle-driven**, **Reviewed**, **Integrity-gated**, and **Stewardship**.
 
