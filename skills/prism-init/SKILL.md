@@ -1,6 +1,6 @@
 ---
 name: prism-init
-description: Onboard a new or existing repository onto the PRISM governance model (Principle-driven, Reviewed, Integrity-gated Stewardship). Triggers on: apply PRISM, onboard repo to PRISM, set up PRISM, prism-init, instantiate PRISM, add PRISM governance.
+description: "Onboard a new or existing repository onto the PRISM governance model (Principle-driven, Reviewed, Integrity-gated Stewardship). Triggers on: apply PRISM, onboard repo to PRISM, set up PRISM, prism-init, instantiate PRISM, add PRISM governance."
 ---
 
 # prism-init — Onboard a Repository onto PRISM
