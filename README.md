@@ -71,7 +71,7 @@ Follow [PRISM-WIZARD.md](PRISM-WIZARD.md) step by step:
 | [PRISM-WIZARD.md](PRISM-WIZARD.md) | Step-by-step onboarding checklist for new and existing repositories |
 | [PRISM-COMPARE.md](PRISM-COMPARE.md) | How PRISM complements spec-driven tools (OpenSpec, GitHub Spec Kit, BMAD) |
 
-## Dogfooding & verification
+## Self-governance & verification
 
 This repository uses PRISM to govern itself:
 
