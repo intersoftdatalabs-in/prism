@@ -30,6 +30,16 @@ Verify the vendored Universal Code seal:
 hashseal check --require-signature --allowed-signers .hashseal/allowed_signers docs/policies/UC-EMBED-v1.0.2.md
 ```
 
+## Onboarding a repo (Skill)
+
+Use the [prism-init](skills/prism-init/SKILL.md) skill to apply PRISM to a new or existing repository in one guided pass (vendor UC + seal check, copy the portable pack, scaffold `PRISM-ANNEX-<project>.md`, wire `AGENTS.md`, and run the Wizard §6 proofs).
+
+To make it available across all workspaces:
+
+```bash
+ln -s /home/nate/workspaces/intersoft-workspace/prism/skills/prism-init ~/.agents/skills/prism-init
+```
+
 ## License
 
 Apache License 2.0 — see [LICENSE](LICENSE).
