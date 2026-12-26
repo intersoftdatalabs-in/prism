@@ -1,8 +1,8 @@
 # PRISM New-Project Wizard
 
-Use this checklist to take a repository from zero to a runnable PRISM instantiation. **Universal Code** and the full **Workflow (Phases 0–7, steps 1–36)** are required. Spec Kit, OpenSpec, and BMAD are optional.
+Use this checklist to take a repository from zero to a runnable PRISM instantiation. **Universal Code** and **PRISM Core (Phases 0–6, steps 1–22)** are required for every repository; **PRISM Fleet (Phase 7, steps 23–36)** adds queue cycling for multi-worker or backlog-driven repos. Spec Kit, OpenSpec, and BMAD are optional.
 
-Do not run Phases 0–6 on real work items until every row in your filled annex is populated (`N/A` with a reason, or `none`, counts as filled; blank does not).
+Do not run Phases 0–6 on real work items until every row required for your adoption level is populated (`N/A` with a reason, or `none`, counts as filled; blank does not).
 
 ---
 
@@ -49,33 +49,41 @@ Create or update the root instruction file your agent tools already load (`AGENT
 
 Record its path in **Root contract**.
 
-## 4. Fill the annex (required rows first)
+## 4. Fill the annex (Core first, Fleet when adopting Phase 7)
 
-Walk through [PRISM-ANNEX.md](PRISM-ANNEX.md) from top to bottom. It distinguishes `(required)` rows from `(or N/A + reason)` and `(or none)`. Fill every row with zero blanks. Proof rows must contain exact runnable commands, not prose descriptions.
+Walk through [PRISM-ANNEX.md](PRISM-ANNEX.md) top to bottom:
+
+- **PRISM Core:** Fill all **12 Core Annex rows** with zero blanks. Fleet rows may be marked `N/A — PRISM Core`.
+- **PRISM Fleet:** Fill all **27 rows** (Core + Fleet & Specialized). Proof rows must contain exact runnable commands, not prose descriptions.
 
 Set **Known contract drift** to `none` until actual drift exists.
 
-## 5. Configure Phase 7 (required)
+## 5. Configure Phase 7 (PRISM Fleet only)
 
-Steps 23–36 in [PRISM-WORKFLOW.md](PRISM-WORKFLOW.md) are required to close the loop across the queue. To make Phase 7 operational:
+Steps 23–36 in [PRISM-WORKFLOW.md](PRISM-WORKFLOW.md) are required only for **PRISM Fleet**. To make Phase 7 operational:
 
 1. **Set the cadence** (for example: nightly, weekly, or every Friday).
 2. **Assign the runner** (a human walking the checklist, or an agent that does not implement product diffs during Phase 7).
-3. **Record both in `Phase 7 cadence`**, and map any local names (or `"Workflow Phase 7 as written"`) in **`Phase 7 mapping`**. Leaving `Phase 7 cadence` as `N/A` means onboarding is incomplete.
+3. **Record both in `Phase 7 cadence`**, and map any local names (or `"Workflow Phase 7 as written"`) in **`Phase 7 mapping`**. Leaving `Phase 7 cadence` blank or `N/A` means the repository is at **PRISM Core**, not Fleet.
 
 ## 6. Run initial proofs
 
-1. **One-item smoke test.** Run one trivial change through Phases 0–6: isolated workspace, annex-driven proof, independent review, human gate if rules changed, and publish without self-merge. The human owner counts as a valid reviewer when they did not implement the change.
-2. **Cycle smoke test.** Run one Phase 7 pass (steps 23–36), even with zero work items. Confirm that claim sweeping, the skip matrix, integration-tip proof, and report generation all execute cleanly.
-3. **Fail-closed intake check.** Verify that an untrusted or hostile tracker item is refused before seating. If the tracker is empty, test with a dummy item or document the concrete check you will enforce once items exist.
+1. **One-item smoke test (Core & Fleet).** Run one trivial change through Phases 0–6: isolated workspace, annex-driven proof, independent review, human gate if rules changed, and publish without self-merge. The human owner counts as a valid reviewer when they did not implement the change.
+2. **Cycle smoke test (Fleet only).** Run one Phase 7 pass (steps 23–36), even with zero work items. Confirm that claim sweeping, the skip matrix, integration-tip proof, and report generation all execute cleanly.
+3. **Fail-closed intake check (Fleet only).** Verify that an untrusted or hostile tracker item is refused before seating. If the tracker is empty, test with a dummy item or document the concrete check you will enforce once items exist.
 
 ## 7. Done when
 
+**PRISM Core**
 - [ ] Sealed Universal Code and the pinned signer key are in-repo, the signature verifies with the recorded command, and the annex points to both
 - [ ] `PRISM-METHOD.md` and `PRISM-WORKFLOW.md` are present unmodified
-- [ ] Filled annex has **no blank rows**
-- [ ] `Phase 7 cadence` and `Phase 7 mapping` are populated (steps 23–36 will actually run)
+- [ ] All **12 Core Annex rows** are filled with no blanks
 - [ ] Root contract points to Universal Code, PRISM, and the filled annex
-- [ ] One-item smoke, cycle smoke, and fail-closed intake have each run once (or the empty-tracker check is documented)
+- [ ] One-item smoke test has run once
 
-Until every box is checked, PRISM is still intent. Do not tell agents the repository is "on PRISM."
+**PRISM Fleet (in addition to Core)**
+- [ ] All **15 Fleet & Specialized Annex rows** are filled with no blanks
+- [ ] `Phase 7 cadence` and `Phase 7 mapping` are populated (steps 23–36 will actually run)
+- [ ] Cycle smoke test and fail-closed intake check have each run once (or the empty-tracker check is documented)
+
+Until the Core boxes are checked, PRISM is still intent. Do not tell agents the repository is "on PRISM."

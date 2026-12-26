@@ -2,9 +2,18 @@
 
 Operational runbook for executing work under the **[PRISM Method](PRISM-METHOD.md)**. This file defines the sequence, not the stack: every command, tool, path, and forge comes from the project's agent contract via the **[Instantiation Annex](PRISM-ANNEX.md)**.
 
-- **Phases 0–6** take one claimed item from isolated workspace through publish.
-- **Phase 7** runs the same rules across the queue on the Annex cadence and is **required** (a human maintainer walking it is valid).
+- **Phases 0–6 (steps 1–22) — PRISM Core:** Take one claimed item from isolated workspace through publish.
+- **Phase 7 (steps 23–36) — PRISM Fleet:** Run the same rules across the queue on the Annex cadence (a human maintainer walking it is valid).
 - For new repositories, start with [PRISM-WIZARD.md](PRISM-WIZARD.md).
+
+### Quick-reference card
+
+| Stage | What must be true | Workflow steps |
+|---|---|---|
+| **Before editing** | Isolated workspace verified, UC seal passes, change class and human rule gate flagged, peer companion checklist written | 1–9 |
+| **Before PR** | Production + companions together, workspace-local blast-radius proof green, docs smoke checked, independent review persisted | 10–17 |
+| **Before merge** | Human approved any rule diff, no self-approval/self-merge, review threads resolved with mitigation (or deferred to residuals) | 18–20, 28–31 |
+| **Before close** | Every acceptance criterion proven on the integration tip, finished umbrellas closed, workspace cleaned up | 21–22, 25, 35–36 |
 
 If a step references a blank or unresolvable Annex row, stop and report the gap. Only explicit `N/A` or `none` entries skip an inapplicable capability.
 
